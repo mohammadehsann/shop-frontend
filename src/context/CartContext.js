@@ -66,9 +66,12 @@ export const CartProvider = ({ children }) => {
         return;
       }
 
-      const response = await axios.get("http://localhost:5000/api/cart", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await axios.get(
+        "https://shop-backend-seven-rho.vercel.app/cart",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
 
       dispatch({ type: "SET_CART", payload: response.data.data });
     } catch (error) {
@@ -123,7 +126,7 @@ export const CartProvider = ({ children }) => {
       }
 
       const response = await axios.post(
-        "http://localhost:5000/api/cart/add",
+        "https://shop-backend-seven-rho.vercel.app/cart/add",
         { productId: product._id, quantity: 1 },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -147,7 +150,7 @@ export const CartProvider = ({ children }) => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.put(
-        `http://localhost:5000/api/cart/update/${itemId}`,
+        `https://shop-backend-seven-rho.vercel.app/cart/update/${itemId}`,
         { quantity },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -168,7 +171,7 @@ export const CartProvider = ({ children }) => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.delete(
-        `http://localhost:5000/api/cart/remove/${itemId}`,
+        `https://shop-backend-seven-rho.vercel.app/cart/remove/${itemId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -188,7 +191,7 @@ export const CartProvider = ({ children }) => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.delete(
-        "http://localhost:5000/api/cart/clear",
+        "https://shop-backend-seven-rho.vercel.app/cart/clear",
         { headers: { Authorization: `Bearer ${token}` } }
       );
 

@@ -31,7 +31,7 @@ const ResetPassword = () => {
 
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/auth/reset-password/${resetToken}`,
+        `https://shop-backend-seven-rho.vercel.app/auth/reset-password/${resetToken}`,
         { password }
       );
 

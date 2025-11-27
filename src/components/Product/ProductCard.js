@@ -83,9 +83,12 @@ const ProductCard = ({ product, onUpdate, currentUserId }) => {
       const token = localStorage.getItem("token");
       const productId = product._id || product.id;
 
-      await axios.delete(`http://localhost:5000/api/products/${productId}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.delete(
+        `https://shop-backend-seven-rho.vercel.app/products/${productId}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       onUpdate();
     } catch (error) {
       console.error("Error deleting product:", error);

@@ -25,7 +25,7 @@ const ProductList = () => {
       setLoading(true);
       setError("");
       const response = await axios.get(
-        `http://localhost:5000/api/products?page=${page}&limit=${limit}`
+        `https://shop-backend-seven-rho.vercel.app/products?page=${page}&limit=${limit}`
       );
 
       console.log("API Response:", response.data);

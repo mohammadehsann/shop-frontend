@@ -18,7 +18,7 @@ const ForgotPassword = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/forgot-password",
+        "https://shop-backend-seven-rho.vercel.app/auth/forgot-password",
         {
           email,
         }

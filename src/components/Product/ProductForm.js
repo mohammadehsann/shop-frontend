@@ -173,7 +173,7 @@ const ProductForm = ({ product, onSave, onCancel }) => {
         // Update existing product
         const productId = product._id || product.id;
         response = await axios.put(
-          `http://localhost:5000/api/dashboard/${productId}`,
+          `https://shop-backend-seven-rho.vercel.app/dashboard/${productId}`,
           submitData,
           {
             headers: {
