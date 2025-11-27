@@ -26,7 +26,7 @@ const ProductCard = ({ product, onUpdate, currentUserId }) => {
   const getImageUrl = () => {
     if (product.image && product.image.trim() !== "" && !imageError) {
       if (product.image.startsWith("/uploads/")) {
-        return `http://localhost:5000${product.image}`;
+        return `https://shop-backend-seven-rho.vercel.app/${product.image}`;
       }
       return product.image;
     }

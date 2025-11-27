@@ -185,7 +185,7 @@ const ProductForm = ({ product, onSave, onCancel }) => {
       } else {
         // Create new product
         response = await axios.post(
-          "http://localhost:5000/api/products",
+          "https://shop-backend-seven-rho.vercel.app/products",
           submitData,
           {
             headers: {
